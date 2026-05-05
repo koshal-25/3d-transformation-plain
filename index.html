@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Transform Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- OrbitControls via CDN (inline-compatible version) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+  <!-- ═══ TOP BAR ═══ -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__icon">⬡</span>
+      <span class="topbar__title">3D Transform <em>Studio</em></span>
+    </div>
+    <div class="topbar__actions">
+      <button id="btn-wireframe" class="pill-btn" title="Toggle wireframe">Wireframe</button>
+      <button id="btn-shape" class="pill-btn" title="Cycle object shape">Shape ↻</button>
+      <button id="btn-reset" class="pill-btn pill-btn--accent" title="Reset all transforms">Reset</button>
+    </div>
+  </header>
+
+  <!-- ═══ CANVAS ═══ -->
+  <div id="canvas-wrapper">
+    <canvas id="three-canvas"></canvas>
+    <!-- live readout overlay -->
+    <div id="readout">
+      <span id="readout-pos">POS  0.00 / 0.00 / 0.00</span>
+      <span id="readout-rot">ROT  0° / 0° / 0°</span>
+      <span id="readout-scl">SCL  1.00 / 1.00 / 1.00</span>
+    </div>
+    <div id="hint">Drag to orbit · Scroll to zoom</div>
+  </div>
+
+  <!-- ═══ CONTROL PANEL ═══ -->
+  <aside id="panel">
+
+    <!-- ── TRANSLATE ── -->
+    <section class="ctrl-section">
+      <h2 class="ctrl-section__title">
+        <span class="ctrl-section__icon t-icon">↔</span>Translate
+      </h2>
+      <div class="ctrl-row">
+        <label>X</label>
+        <input type="range" id="tx" min="-5" max="5" step="0.01" value="0" data-axis="x" data-group="translate" />
+        <output id="tx-val">0.00</output>
+      </div>
+      <div class="ctrl-row">
+        <label>Y</label>
+        <input type="range" id="ty" min="-5" max="5" step="0.01" value="0" data-axis="y" data-group="translate" />
+        <output id="ty-val">0.00</output>
+      </div>
+      <div class="ctrl-row">
+        <label>Z</label>
+        <input type="range" id="tz" min="-5" max="5" step="0.01" value="0" data-axis="z" data-group="translate" />
+        <output id="tz-val">0.00</output>
+      </div>
+    </section>
+
+    <!-- ── ROTATE ── -->
+    <section class="ctrl-section">
+      <h2 class="ctrl-section__title">
+        <span class="ctrl-section__icon r-icon">↻</span>Rotate
+      </h2>
+      <div class="ctrl-row">
+        <label>X</label>
+        <input type="range" id="rx" min="-180" max="180" step="1" value="0" data-axis="x" data-group="rotate" />
+        <output id="rx-val">0°</output>
+      </div>
+      <div class="ctrl-row">
+        <label>Y</label>
+        <input type="range" id="ry" min="-180" max="180" step="1" value="0" data-axis="y" data-group="rotate" />
+        <output id="ry-val">0°</output>
+      </div>
+      <div class="ctrl-row">
+        <label>Z</label>
+        <input type="range" id="rz" min="-180" max="180" step="1" value="0" data-axis="z" data-group="rotate" />
+        <output id="rz-val">0°</output>
+      </div>
+    </section>
+
+    <!-- ── SCALE ── -->
+    <section class="ctrl-section">
+      <h2 class="ctrl-section__title">
+        <span class="ctrl-section__icon s-icon">⤢</span>Scale
+      </h2>
+      <div class="ctrl-row uniform-row">
+        <label>Uniform</label>
+        <input type="range" id="su" min="0.1" max="3" step="0.01" value="1" data-group="scale-uniform" />
+        <output id="su-val">1.00×</output>
+      </div>
+      <div class="divider"><span>or non-uniform</span></div>
+      <div class="ctrl-row">
+        <label>X</label>
+        <input type="range" id="sx" min="0.1" max="3" step="0.01" value="1" data-axis="x" data-group="scale" />
+        <output id="sx-val">1.00</output>
+      </div>
+      <div class="ctrl-row">
+        <label>Y</label>
+        <input type="range" id="sy" min="0.1" max="3" step="0.01" value="1" data-axis="y" data-group="scale" />
+        <output id="sy-val">1.00</output>
+      </div>
+      <div class="ctrl-row">
+        <label>Z</label>
+        <input type="range" id="sz" min="0.1" max="3" step="0.01" value="1" data-axis="z" data-group="scale" />
+        <output id="sz-val">1.00</output>
+      </div>
+    </section>
+
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
